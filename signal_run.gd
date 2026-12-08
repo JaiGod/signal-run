@@ -534,7 +534,7 @@ func update_camera(delta: float) -> void:
 	camera.look_at(camera.position + Vector3(0, -0.38, -1.0))
 
 func update_hud() -> void:
-	status.text = "%s%s    %d/2 relays    %05.1f s" % ["●".repeat(shields), "○".repeat(3 - shields), checkpoint, elapsed]
+	status.text = "SHIELDS %d/3    %d/2 relays    %05.1f s" % [shields, checkpoint, elapsed]
 	if not finished:
 		instruction.text = "Dash ready  ·  Reach extraction" if dash_ready else "Land to recharge dash"
 
