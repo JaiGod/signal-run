@@ -1,0 +1,46 @@
+name: Deploy browser game
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and export templates
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip -O godot.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.5.1-stable_linux.x86_64
+          wget -q https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_export_templates.tpz -O templates.zip
+          mkdir -p ~/.local/share/godot/export_templates/4.5.1.stable
+          unzip -q templates.zip 'templates/*' -d /tmp/godot-templates
+          cp -r /tmp/godot-templates/templates/. ~/.local/share/godot/export_templates/4.5.1.stable/
+      - name: Export browser game
+        run: |
+          mkdir -p build
+          ./Godot_v4.5.1-stable_linux.x86_64 --headless --path . --import
+          ./Godot_v4.5.1-stable_linux.x86_64 --headless --path . --export-release Web build/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
