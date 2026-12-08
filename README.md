@@ -2,7 +2,7 @@
 
 A third-person Godot 4 platformer set on an offshore relay course. Jump across the decks, dodge the sentry pulses, and reach the green extraction ring.
 
-Import `project.godot` into Godot 4.3 or newer and press F6 with the main scene open, or F5 from anywhere in the editor.
+Download [Godot](https://godotengine.org/download/), then import `project.godot` into Godot 4.3 or newer and press F6 with the main scene open, or F5 from anywhere in the editor.
 
 - Move with WASD, the arrow keys, or the left stick.
 - Jump with Space or the controller's bottom face button.
