@@ -1,5 +1,7 @@
 # Signal Run
 
+[Play Signal Run in your browser](https://jaigod.github.io/signal-run/)
+
 A third-person Godot 4 platformer set on an offshore relay course. Jump across the decks, dodge the sentry pulses, and reach the green extraction ring.
 
 Download [Godot](https://godotengine.org/download/), then import `project.godot` into Godot 4.3 or newer and press F6 with the main scene open, or F5 from anywhere in the editor.
